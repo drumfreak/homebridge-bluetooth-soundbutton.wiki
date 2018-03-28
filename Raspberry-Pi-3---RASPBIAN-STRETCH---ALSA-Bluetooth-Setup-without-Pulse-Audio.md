@@ -1,0 +1,2 @@
+In May of 2018, RASPBIAN STRETCH was released for Raspberry Pi and major updates to the bluetooth and audio handling have been implemented. For example, Pulse Audio is no longer recommended or required, as bluez or BlueAlsa have replaced the older stuff. In my experience, I started off with Jesse and later decided to backup my /home/pi and /etc configuration files, and start fresh with Stretch.  To do that, I used a separate memory card and setup Raspberry Pi Raspbian Stretch default (non N00bs) install.
+
