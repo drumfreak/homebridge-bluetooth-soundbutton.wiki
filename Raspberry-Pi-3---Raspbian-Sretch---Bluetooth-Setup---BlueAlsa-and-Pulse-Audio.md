@@ -3,7 +3,11 @@ In March of 2018, RASPBIAN STRETCH was released for Raspberry Pi and major updat
 ## Bluetooth on Raspberry Pi 3 with Raspbian Stretch Notes:
 * Disable onboard WIFI and use onboard LAN if sound is studering: 
 
-> **Warning, WARNING and W_A_R_N_I_N_G!!** this will disable your wifi, so if you run a headless Raspberry Pi, **make sure you have a network cable!**
+### **Warning, WARNING and W_A_R_N_I_N_G!!**
+
+If your audio is choppy you may consider turning off Wifi and disabling it all together, or use a USB wifi adapter, or do the opposite and use a USB Bluetooth Dongle and disable the onboard bluetooth or use it for other things. 
+
+This will disable your wifi, so if you run a headless Raspberry Pi, **make sure you have a network cable!**
 
 ``sudo nano /boot/config.txt``
 
