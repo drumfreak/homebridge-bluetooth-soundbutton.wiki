@@ -1,21 +1,7 @@
 In March of 2018, RASPBIAN STRETCH was released for Raspberry Pi and major updates to the bluetooth and audio handling have been implemented. For example, Pulse Audio is no longer recommended or required, as bluez or BlueAlsa have replaced the older stuff. In my experience, I started off with Jesse and later decided to backup my /home/pi and /etc configuration files, and start fresh with Stretch.  To do that, I used a separate memory card and setup Raspberry Pi Raspbian Stretch default (non N00bs) install.
 
-## Bluetooth on Raspberry Pi 3 with Raspbian Stretch Notes:
-* Disable onboard WIFI and use onboard LAN if sound is studering: 
 
-### **Warning, WARNING and W_A_R_N_I_N_G!!**
 
-If your audio is choppy you may consider turning off Wifi and disabling it all together, or use a USB wifi adapter, or do the opposite and use a USB Bluetooth Dongle and disable the onboard bluetooth or use it for other things. 
-
-This will disable your wifi, so if you run a headless Raspberry Pi, **make sure you have a network cable!**
-
-``sudo nano /boot/config.txt``
-
-Add the following line:
-
-> `dtoverlay=pi3-disable-wifi`
-
-Reboot
 
 ## Bluetooth on Raspbian Stretch Bluez-Alsa / BlueAlsa and PulseAudio
  
@@ -33,3 +19,28 @@ Reboot
 * [Linux ALSA sound notes](http://www.sabi.co.uk/Notes/linuxSoundALSA.html)
 * [Combine or Aggregate Speakers with Alsa .asoundrc](http://www.6by9.net/output-to-multiple-audio-devices-with-alsa) - Note: Does not work with bluetooth yet.
 * [Understanding Bluez5 A2DP Sinks with PulseAudio](http://variwiki.com/index.php?title=BlueZ5_and_A2DP)
+
+
+
+
+
+## Bluetooth on Raspberry Pi 3 with Raspbian Stretch Notes:
+* Disable onboard WIFI and use onboard LAN if sound is studering: 
+
+### **Warning, WARNING and W_A_R_N_I_N_G!!**
+
+If your audio is choppy you may consider turning off Wifi and disabling it all together, or use a USB wifi adapter, or do the opposite and use a USB Bluetooth Dongle and disable the onboard bluetooth or use it for other things. 
+
+This will disable your wifi, so if you run a headless Raspberry Pi, **make sure you have a network cable!**
+
+``sudo nano /boot/config.txt``
+
+Add the following line:
+
+> `dtoverlay=pi3-disable-wifi`
+
+Reboot:
+
+``sudo reboot``
+
+Now attempt to play your audio and see if the chop or static goes away.
