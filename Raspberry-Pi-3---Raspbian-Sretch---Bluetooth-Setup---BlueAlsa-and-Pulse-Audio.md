@@ -2,14 +2,25 @@ In March of 2018, RASPBIAN STRETCH was released for Raspberry Pi and major updat
 
 ## Bluetooth on Raspberry Pi 3 with Raspbian Stretch Notes:
 * Disable onboard WIFI and use onboard LAN if sound is studering: 
-> **Warning** this will disable your wifi, make sure you have a network cable!
 
-`sudo nano /boot/config.txt`
+> **Warning, WARNING and W_A_R_N_I_N_G!!** this will disable your wifi, so if you run a headless Raspberry Pi, **make sure you have a network cable!**
 
-`dtoverlay=pi3-disable-wifi`
+``sudo nano /boot/config.txt``
+
+Add the following line:
+
+> `dtoverlay=pi3-disable-wifi`
+
+Reboot
 
 ## Bluetooth on Raspbian Stretch Bluez-Alsa / BlueAlsa and PulseAudio
  
+> The next link seems the best solution right now if you want to combine multiple audio outputs into a single aggregate device through something like PulseAudio`` (like playing across multiple bluetooth speakers) It does not use BlueAlsa which at this point I am in favor of due to the massive amount of work BlueAlsa package still needs to fix a few things and possibly incorporate an alsa plugin for the pcm that allows it to be used as 'multi' or 'dmix'.
+
+* [Running PulseAudio on Bluez5 without BlueAlsa](https://github.com/davidedg/NAS-mod-config/blob/master/bt-sound/bt-sound-Bluez5_PulseAudio5.txt)
+
+> I learned a lot from these links but never really got all the bluetooth speakers playing at once.
+
 * [Baby Bluetooth Steps on Raspberry Pi 3 - Raspbian Stretch](https://www.sigmdel.ca/michel/ha/rpi/bluetooth_01_en.html)
 * [BlueAlsa and PulseAudio Together on Raspberry Pi 3 - Raspbian Stretch](https://wiki.archlinux.org/index.php/Bluetooth_headset)
 * [Bluetooth Headphones on Raspberry Pi 3 - Raspbian Stretch](http://youness.net/raspberry-pi/how-to-connect-bluetooth-headset-or-speaker-to-raspberry-pi-3)
