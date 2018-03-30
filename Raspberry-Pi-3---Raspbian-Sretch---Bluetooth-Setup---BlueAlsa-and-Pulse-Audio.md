@@ -3,7 +3,9 @@ In March of 2018, RASPBIAN STRETCH was released for Raspberry Pi and major updat
 
 
 
-## Bluetooth on Raspbian Stretch Bluez-Alsa / BlueAlsa and PulseAudio
+## The Bluetooth on Raspbian Stretch Bluez-Alsa / BlueAlsa with or without PulseAudio **Conundrum**
+
+**Somehow**, bluetooth became a serious mess with Alsa, especially on the Raspberry Pi Rasbian Stretch OS. I spent days researching, trying different things, and so far, these are the most useful links I have found and tested.
  
 > The next link seems the best solution right now if you want to combine multiple audio outputs into a single aggregate device through something like PulseAudio`` (like playing across multiple bluetooth speakers) It does not use BlueAlsa which at this point I am in favor of due to the massive amount of work BlueAlsa package still needs to fix a few things and possibly incorporate an alsa plugin for the pcm that allows it to be used as 'multi' or 'dmix'.
 
