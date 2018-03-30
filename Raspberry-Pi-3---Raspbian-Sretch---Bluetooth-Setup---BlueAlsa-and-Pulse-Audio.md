@@ -14,4 +14,4 @@ In March of 2018, RASPBIAN STRETCH was released for Raspberry Pi and major updat
  
 * [ALSA dmix Plugin](https://alsa.opensrc.org/Dmix)
 * [Linux ALSA sound notes](http://www.sabi.co.uk/Notes/linuxSoundALSA.html)
-* [Combine or Aggregate Speakers with Alsa .asoundrc] (http://www.6by9.net/output-to-multiple-audio-devices-with-alsa/) - Note: Does not work with bluetooth yet.
+* [Combine or Aggregate Speakers with Alsa .asoundrc](http://www.6by9.net/output-to-multiple-audio-devices-with-alsa) - Note: Does not work with bluetooth yet.
