@@ -10,8 +10,35 @@ In March of 2018, RASPBIAN STRETCH was released for Raspberry Pi and major updat
 > The next link seems the best solution right now if you want to combine multiple audio outputs into a single aggregate device through something like PulseAudio`` (like playing across multiple bluetooth speakers) It does not use BlueAlsa which at this point I am in favor of due to the massive amount of work BlueAlsa package still needs to fix a few things and possibly incorporate an alsa plugin for the pcm that allows it to be used as 'multi' or 'dmix'.
 
 * [Running PulseAudio on Bluez5 without BlueAlsa](https://github.com/davidedg/NAS-mod-config/blob/master/bt-sound/bt-sound-Bluez5_PulseAudio5.txt)
+* [Running PulseAudio on Bluez5 using Bluetooth see @dlech comment](https://github.com/ev3dev/ev3dev/issues/198)
 
-> I learned a lot from these links but never really got all the bluetooth speakers playing at once.
+> See @dlech's comment, on the previous article, there was something missing that made all of this work for me using Pulseaudio and bluetooth:
+
+**@dlech** mentioned adding the additional line for module-bluetooth-policy so that I could actually trust and pair my devices. By adding the following lines and running pulseaudio as a system user (root) despite the warnings in my console telling me something was wrong with me... I was able to pair, trust, and a bluetooth a2dp sink was created and my speakers started working with: 
+
+```
+### Automatically load driver modules for Bluetooth hardware /etc/pulseaudio/system.pa
+.ifexists module-bluetooth-policy.so
+load-module module-bluetooth-policy
+.endif
+
+.ifexists module-bluetooth-discover.so
+load-module module-bluetooth-discover
+.endif
+```
+
+
+```
+# Test audio MP3
+/usr/bin/mplayer -ao pulse ~/sounds/fckYes.mp3
+```
+
+
+
+
+## Additional Links
+
+> I learned a lot from these links but never really got all the bluetooth speakers playing at once, so these are just useful hints from the rabbit hole.
 
 * [Baby Bluetooth Steps on Raspberry Pi 3 - Raspbian Stretch](https://www.sigmdel.ca/michel/ha/rpi/bluetooth_01_en.html)
 * [BlueAlsa and PulseAudio Together on Raspberry Pi 3 - Raspbian Stretch](https://wiki.archlinux.org/index.php/Bluetooth_headset)
